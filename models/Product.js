@@ -10,7 +10,7 @@ const productSchema = new mongoose.Schema({
   description: {
     type: String,
     required: [true, "Please provide product title"],
-    unique: [true, "title must be unique"],
+    unique: [true, "description must be unique"],
     trim: true,
   },
   price: {

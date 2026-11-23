@@ -4,7 +4,7 @@ const userController = require("../controllers/userController");
 
 const authMiddleware = require("../middleware/authMiddleware");
 
-const {cloudinaryConfig} = require("../utils/cloudinary");
+const {cloudinaryConfig} = require('../utils/cloudinary')
 const { imageUploads } = require("../utils/multer");
 
 
@@ -16,6 +16,6 @@ router.route("/profile")
 .get(authMiddleware.protectRoute,  userController.getUserProfile)
 .patch(authMiddleware.protectRoute, userController.updateProfile);
 
-router.route("/update-profile-picture").patch(authMiddleware.protectRoute, imageUploads, cloudinaryConfig, userController.updateProfilePicture);
+router.route("/update-profile-picture").patch(authMiddleware.protectRoute, cloudinaryConfig, imageUploads, userController.updateProfilePicture);
 
 module.exports = router;
