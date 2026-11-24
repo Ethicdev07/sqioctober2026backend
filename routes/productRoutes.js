@@ -12,7 +12,10 @@ router.route('/createproduct').post(authMiddleware.protectRoute, cloudinaryConfi
 router.route("/getallproducts").get(authMiddleware.protectRoute, productController.getAllProducts);
 
 router.route('/:id')
-.get(authMiddleware.protectRoute, productController.getProductDetails);
+.get(authMiddleware.protectRoute, productController.getProductDetails)
+.patch(authMiddleware.protectRoute, productController.updateProductDetails)
+.delete(authMiddleware.protectRoute, productController.deleteProduct)
+
 
 
 

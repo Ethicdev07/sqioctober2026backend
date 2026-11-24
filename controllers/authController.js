@@ -184,9 +184,9 @@ const login = async(req, res, next)=>{
 
         //check if email is verified
 
-        if(!user.email_verified){
-          throw new AppError("Kindly verify email", 401)
-        }
+        // if(!user.email_verified){
+        //   throw new AppError("Kindly verify email", 401)
+        // }
 
         const isValidPassword = await bcrypt.compare(password, user.password);
         if(!isValidPassword){

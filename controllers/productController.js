@@ -100,11 +100,63 @@ const getProductDetails = async(req, res, next)=>{
 
 //update product details
 
-//delete product
+const updateProductDetails = async(req, res, next)=>{
+    try {
+        const { id } = req.params;
 
+        const updateDetails = req.body;
+
+        console.log(updateDetails);
+        
+
+        if(!id){
+            throw new AppError("Please provide id", 400)
+        };
+
+        const updatedProduct = await Products.findByIdAndUpdate(id, updateDetails, {
+            new: true,
+            runValidators: true,
+        });
+
+        res.status(200).json({
+            status: "success",
+            message: "Product updated succesfully",
+            data: {
+                product: updatedProduct,
+            }
+        })
+    } catch (error) {
+        next(error)
+    }
+};
+
+//delete product
+const deleteProduct = async(req, res, next)=>{
+    try {
+        const { id } = req.params;
+
+        
+        if(!id){
+            throw new AppError("Please provide id", 400)
+        };
+    
+        await Products.findByIdAndDelete(id);
+        
+        res.status(204).json({
+            status: "success",
+            message: "Product deleted succesfully",
+            data: null
+        })
+        
+    } catch (error) {
+        next(error)
+    }
+}
 
 module.exports = {
     createNewProduct,
     getAllProducts,
-    getProductDetails
+    getProductDetails,
+    updateProductDetails,
+    deleteProduct
 }
