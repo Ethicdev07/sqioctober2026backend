@@ -33,6 +33,13 @@ app.use(
 );
 app.use(morgan("dev"));
 
+
+app.get('/api/v1', (req, res)=>{
+  res.status(200).json({
+    message: 'Welcome to october api'
+  })
+});
+
 app.use("/api/v1/auth", authRoute);
 
 app.use("/api/v1/users", userRoute);
