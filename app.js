@@ -11,11 +11,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(cors());
 
 app.use(morgan("dev"));
 
-app.use(express.urlencoded({ extended: true }));
 
 const allowedOrigins = [process.env.FRONTEND_URL, "http://localhost:5173"]
   .filter(Boolean)
@@ -31,7 +29,6 @@ app.use(
     },
   }),
 );
-app.use(morgan("dev"));
 
 
 app.get('/api/v1', (req, res)=>{
