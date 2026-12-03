@@ -1,10 +1,10 @@
 const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
-const authRoute = require("./routes/authRoutes");
-const userRoute = require("./routes/userRoutes");
-const productRoute = require("./routes/productRoutes");
-const erroHandler = require("./middleware/error");
+const authRoute = require("./src/routes/authRoutes");
+const userRoute = require("./src/routes/userRoutes");
+const productRoute = require("./src/routes/productRoutes");
+const erroHandler = require("./src/middleware/error");
 
 const app = express();
 
